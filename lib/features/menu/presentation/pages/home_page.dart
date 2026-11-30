@@ -1,0 +1,900 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/theme_cubit.dart';
+import '../../data/models/daily_menu_model.dart';
+import '../../logic/menu_cubit.dart';
+import '../../logic/menu_state.dart';
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _currentTab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = Theme.of(context).extension<InstitutionColors>()!;
+
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: BlocBuilder<MenuCubit, MenuState>(
+              builder: (context, state) {
+                if (state.isLoading) {
+                  return Center(
+                    child: CircularProgressIndicator(color: colors.ytuPrimary),
+                  );
+                }
+
+                if (state.errorMessage != null) {
+                  return Center(child: Text(state.errorMessage!));
+                }
+
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                width: 38,
+                                height: 38,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      colors.accentGradientStart,
+                                      colors.accentGradientEnd,
+                                    ],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(
+                                  Icons.spa_rounded,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Kampüs Sofra',
+                                    style: TextStyle(
+                                      fontSize: 19,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: -0.6,
+                                    ),
+                                  ),
+                                  Text(
+                                    'YTÜ  •  KYK',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.4,
+                                      color: colors.ytuPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          _GlassIconButton(
+                            icon: isDark
+                                ? Icons.light_mode_rounded
+                                : Icons.dark_mode_rounded,
+                            color: colors.ytuPrimary,
+                            onTap: () => context
+                                .read<ThemeCubit>()
+                                .toggleTheme(Theme.of(context).brightness),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: _currentTab == 0
+                          ? _MenuFeedView(state: state, colors: colors)
+                          : _InfoTab(colors: colors),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(
+              color: isDark ? const Color(0xFF232825) : const Color(0xFFE7E5E4),
+              width: 0.8,
+            ),
+          ),
+        ),
+        child: NavigationBar(
+          height: 66,
+          elevation: 0,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          indicatorColor: colors.ytuContainer,
+          selectedIndex: _currentTab,
+          onDestinationSelected: (index) => setState(() => _currentTab = index),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.restaurant_menu_outlined, size: 22),
+              selectedIcon: Icon(Icons.restaurant_menu_rounded, size: 22),
+              label: 'Menüler',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.access_time_rounded, size: 22),
+              selectedIcon: Icon(Icons.access_time_filled_rounded, size: 22),
+              label: 'Saatler',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MenuFeedView extends StatelessWidget {
+  final MenuState state;
+  final InstitutionColors colors;
+
+  const _MenuFeedView({required this.state, required this.colors});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final currentMenu = state.selectedMenu;
+
+    if (currentMenu == null) {
+      return const Center(child: Text('Menü verisi bulunamadı.'));
+    }
+
+    final fullDateText =
+        DateFormat('d MMMM, EEEE', 'tr_TR').format(currentMenu.date);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+      children: [
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                colors.accentGradientStart,
+                colors.accentGradientEnd,
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF163020).withValues(alpha: 0.22),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      fullDateText,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  if (currentMenu.ytuMenu != null)
+                    Text(
+                      'YTÜ ${currentMenu.ytuMenu!.totalCalories} kcal',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.85),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Bugün Menüde Ne Var?',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Yıldız Teknik ve KYK günlük öğünleri tek ekranda.',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                height: 62,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: state.menus.length,
+                  itemBuilder: (context, index) {
+                    final date = state.menus[index].date;
+                    final isSelected = index == state.selectedDayIndex;
+                    final dayName = DateFormat('E', 'tr_TR').format(date);
+
+                    return GestureDetector(
+                      onTap: () => context.read<MenuCubit>().selectDay(index),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        width: 52,
+                        margin: const EdgeInsets.only(right: 8),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? Colors.white
+                              : Colors.white.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              dayName,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: isSelected
+                                    ? const Color(0xFF163020)
+                                    : Colors.white.withValues(alpha: 0.7),
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              '${date.day}',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                color: isSelected
+                                    ? const Color(0xFF163020)
+                                    : Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? const Color(0xFF171B19)
+                      : const Color(0xFFE7E5E4).withValues(alpha: 0.65),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  children: [
+                    _PillTab(
+                      label: 'Tümü',
+                      isSelected: state.sourceFilter == MenuSourceFilter.all,
+                      activeColor: colors.ytuPrimary,
+                      onTap: () => context
+                          .read<MenuCubit>()
+                          .selectSource(MenuSourceFilter.all),
+                    ),
+                    _PillTab(
+                      label: 'YTÜ',
+                      isSelected: state.sourceFilter == MenuSourceFilter.ytu,
+                      activeColor: colors.ytuPrimary,
+                      onTap: () => context
+                          .read<MenuCubit>()
+                          .selectSource(MenuSourceFilter.ytu),
+                    ),
+                    _PillTab(
+                      label: 'KYK',
+                      isSelected: state.sourceFilter == MenuSourceFilter.kyk,
+                      activeColor: colors.ytuPrimary,
+                      onTap: () => context
+                          .read<MenuCubit>()
+                          .selectSource(MenuSourceFilter.kyk),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            GestureDetector(
+              onTap: () => context.read<MenuCubit>().toggleVegetarianFilter(),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                decoration: BoxDecoration(
+                  color: state.onlyVegetarian
+                      ? colors.ytuContainer
+                      : (isDark ? const Color(0xFF171B19) : Colors.white),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: state.onlyVegetarian
+                        ? colors.ytuPrimary
+                        : (isDark
+                            ? const Color(0xFF262B28)
+                            : const Color(0xFFE7E5E4)),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.eco_outlined,
+                      size: 16,
+                      color: state.onlyVegetarian
+                          ? colors.ytuPrimary
+                          : Colors.grey,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Veg',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: state.onlyVegetarian ? colors.ytuPrimary : null,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        if (state.sourceFilter != MenuSourceFilter.kyk &&
+            currentMenu.ytuMenu != null)
+          _EditorialMenuCard(
+            eyebrow: 'ÜNİVERSİTE YEMEKHANESİ',
+            title: 'Yıldız Teknik Üniversitesi',
+            subtitle: currentMenu.ytuMenu!.serviceHours,
+            accentColor: colors.ytuPrimary,
+            badgeBgColor: colors.ytuContainer,
+            items: _filterItems(
+                currentMenu.ytuMenu!.items, state.onlyVegetarian),
+            onCopy: () => _copyMenu(
+              context,
+              'YTÜ Yemekhane',
+              currentMenu.date,
+              currentMenu.ytuMenu!.items,
+            ),
+          ),
+        if (state.sourceFilter == MenuSourceFilter.all)
+          const SizedBox(height: 18),
+        if (state.sourceFilter != MenuSourceFilter.ytu &&
+            currentMenu.kykMenu != null)
+          _EditorialMenuCard(
+            eyebrow: 'KYK YURT YEMEKHANESİ',
+            title: state.kykMealType == KykMealType.breakfast
+                ? 'Sabah Kahvaltısı'
+                : 'Akşam Yemeği',
+            subtitle: state.kykMealType == KykMealType.breakfast
+                ? currentMenu.kykMenu!.breakfastHours
+                : currentMenu.kykMenu!.dinnerHours,
+            accentColor: colors.kykPrimary,
+            badgeBgColor: colors.kykContainer,
+            items: _filterItems(
+              state.kykMealType == KykMealType.breakfast
+                  ? currentMenu.kykMenu!.breakfast
+                  : currentMenu.kykMenu!.dinner,
+              state.onlyVegetarian,
+            ),
+            onCopy: () => _copyMenu(
+              context,
+              state.kykMealType == KykMealType.breakfast
+                  ? 'KYK Sabah Kahvaltısı'
+                  : 'KYK Akşam Yemeği',
+              currentMenu.date,
+              state.kykMealType == KykMealType.breakfast
+                  ? currentMenu.kykMenu!.breakfast
+                  : currentMenu.kykMenu!.dinner,
+            ),
+            trailingWidget: Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? const Color(0xFF222724)
+                    : const Color(0xFFF4F4F5),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _MiniToggle(
+                    label: 'Sabah',
+                    selected: state.kykMealType == KykMealType.breakfast,
+                    onTap: () => context
+                        .read<MenuCubit>()
+                        .selectKykMeal(KykMealType.breakfast),
+                  ),
+                  _MiniToggle(
+                    label: 'Akşam',
+                    selected: state.kykMealType == KykMealType.dinner,
+                    onTap: () => context
+                        .read<MenuCubit>()
+                        .selectKykMeal(KykMealType.dinner),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  List<FoodItem> _filterItems(List<FoodItem> items, bool onlyVeg) {
+    if (!onlyVeg) return items;
+    return items.where((item) => item.isVegetarian).toList();
+  }
+
+  void _copyMenu(
+    BuildContext context,
+    String title,
+    DateTime date,
+    List<FoodItem> items,
+  ) {
+    final formattedDate = DateFormat('d MMMM EEEE', 'tr_TR').format(date);
+    final foodList = items.map((e) => '• ${e.name}').join('\n');
+    Clipboard.setData(ClipboardData(text: '$title ($formattedDate)\n$foodList'));
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$title menüsü kopyalandı'),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+}
+
+class _EditorialMenuCard extends StatelessWidget {
+  final String eyebrow;
+  final String title;
+  final String subtitle;
+  final Color accentColor;
+  final Color badgeBgColor;
+  final List<FoodItem> items;
+  final VoidCallback onCopy;
+  final Widget? trailingWidget;
+
+  const _EditorialMenuCard({
+    required this.eyebrow,
+    required this.title,
+    required this.subtitle,
+    required this.accentColor,
+    required this.badgeBgColor,
+    required this.items,
+    required this.onCopy,
+    this.trailingWidget,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        eyebrow,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.3,
+                          color: accentColor,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.4,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (trailingWidget != null) ...[
+                  trailingWidget!,
+                  const SizedBox(width: 4),
+                ],
+                IconButton(
+                  tooltip: 'Menüyü Kopyala',
+                  icon: const Icon(Icons.ios_share_rounded, size: 18),
+                  color: Colors.grey,
+                  onPressed: onCopy,
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            if (items.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  'Bu filtreye uygun yemek bulunmuyor.',
+                  style: TextStyle(color: Colors.grey),
+                ),
+              ),
+            ...items.asMap().entries.map((entry) {
+              final index = entry.key;
+              final food = entry.value;
+              final isLast = index == items.length - 1;
+
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: badgeBgColor.withValues(alpha: 0.7),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            _categoryIcon(food.category),
+                            size: 17,
+                            color: accentColor,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                food.name,
+                                style: const TextStyle(
+                                  fontSize: 15.5,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: -0.2,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Row(
+                                children: [
+                                  if (food.calories > 0)
+                                    Text(
+                                      '${food.calories} kcal',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                  if (food.isVegetarian) ...[
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      '•  Vejetaryen',
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: accentColor,
+                                      ),
+                                    ),
+                                  ],
+                                  if (food.isHighProtein) ...[
+                                    const SizedBox(width: 8),
+                                    const Text(
+                                      '•  Protein',
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (!isLast)
+                    Divider(
+                      height: 1,
+                      color: isDark
+                          ? const Color(0xFF232825)
+                          : const Color(0xFFF1F1EF),
+                    ),
+                ],
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  IconData _categoryIcon(FoodCategory category) {
+    switch (category) {
+      case FoodCategory.soup:
+        return Icons.soup_kitchen_rounded;
+      case FoodCategory.mainDish:
+        return Icons.dinner_dining_rounded;
+      case FoodCategory.sideDish:
+        return Icons.rice_bowl_rounded;
+      case FoodCategory.dessertOrDrink:
+        return Icons.local_cafe_rounded;
+    }
+  }
+}
+
+class _PillTab extends StatelessWidget {
+  final String label;
+  final bool isSelected;
+  final Color activeColor;
+  final VoidCallback onTap;
+
+  const _PillTab({
+    required this.label,
+    required this.isSelected,
+    required this.activeColor,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? (isDark ? const Color(0xFF232B27) : Colors.white)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: isSelected && !isDark
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : null,
+          ),
+          child: Center(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                color: isSelected ? activeColor : Colors.grey,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MiniToggle extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _MiniToggle({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: selected
+              ? (isDark ? const Color(0xFF343B37) : Colors.white)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? null : Colors.grey,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GlassIconButton extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _GlassIconButton({
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF171B19) : Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isDark ? const Color(0xFF262B28) : const Color(0xFFE7E5E4),
+          ),
+        ),
+        child: Icon(icon, size: 19, color: color),
+      ),
+    );
+  }
+}
+
+class _InfoTab extends StatelessWidget {
+  final InstitutionColors colors;
+
+  const _InfoTab({required this.colors});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'YTÜ Yemek Salonları',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: colors.ytuPrimary,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                const _TimeRow(label: 'Öğlen Yemeği', time: '11:30 - 14:30'),
+                const SizedBox(height: 10),
+                const _TimeRow(label: 'Akşam Yemeği', time: '17:00 - 19:15'),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'KYK Yurt Yemek Saatleri',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: colors.kykPrimary,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                const _TimeRow(
+                    label: 'Hafta İçi Sabah', time: '06:00 - 12:00'),
+                const SizedBox(height: 10),
+                const _TimeRow(
+                    label: 'Hafta Sonu Sabah', time: '06:00 - 12:30'),
+                const SizedBox(height: 10),
+                const _TimeRow(label: 'Akşam Yemeği', time: '16:00 - 23:00'),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TimeRow extends StatelessWidget {
+  final String label;
+  final String time;
+
+  const _TimeRow({required this.label, required this.time});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label, style: const TextStyle(fontSize: 14, color: Colors.grey)),
+        Text(time,
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+      ],
+    );
+  }
+}
