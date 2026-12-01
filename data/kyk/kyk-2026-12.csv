@@ -1,345 +1,222 @@
-# ORNEK_VERI
-# Bu dosya ÖRNEK veridir. Gerçek KYK İstanbul Aralık listesi gelince
-# bu satırları silip gerçek menüyü girin. Biçim: tarih,ogun,yemek,kcal
+# KYK İstanbul Aralık 2026 kahvaltı listesi.
+# Kaynak listede kalori yemek başına değil gün toplamı olarak ve çoğunlukla tahmini
+# ("650-850 kcal") verildiği için kalori sütunu boş bırakıldı.
+# Akşam yemekleri henüz girilmedi; gelince aynı dosyaya 'aksam' satırları olarak eklenecek.
 tarih,ogun,yemek,kcal
-2026-12-01,kahvalti,Haşlanmış Yumurta,80
-2026-12-01,kahvalti,Patates Kavurması,180
-2026-12-01,kahvalti,Peynirli Poğaça,230
-2026-12-01,kahvalti,Beyaz Peynir,120
-2026-12-01,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-01,kahvalti,Kaşarlı Omlet,
+2026-12-01,kahvalti,Sosis Kızartması,
+2026-12-01,kahvalti,Dere Otlu Poğaça,
+2026-12-01,kahvalti,Beyaz Peynir,
+2026-12-01,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-01,kahvalti,500 ml Su,
-2026-12-01,kahvalti,Çeyrek Ekmek,150
-2026-12-01,aksam,Mercimek Çorbası,170
-2026-12-01,aksam,Tavuk Sote,330
-2026-12-01,aksam,Bulgur Pilavı,280
-2026-12-01,aksam,Ayran,70
-2026-12-02,kahvalti,Menemen,150
-2026-12-02,kahvalti,Patates Kızartması,210
-2026-12-02,kahvalti,Simit,280
-2026-12-02,kahvalti,Kaşar Peyniri,110
-2026-12-02,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-01,kahvalti,Çeyrek Ekmek,
+2026-12-02,kahvalti,Haşlanmış Yumurta,
+2026-12-02,kahvalti,Patates Kavurması,
+2026-12-02,kahvalti,Simit,
+2026-12-02,kahvalti,Yöresel Peynir,
+2026-12-02,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-02,kahvalti,500 ml Su,
-2026-12-02,kahvalti,Çeyrek Ekmek,150
-2026-12-02,aksam,Ezogelin Çorbası,150
-2026-12-02,aksam,Etli Kuru Fasulye,350
-2026-12-02,aksam,Pirinç Pilavı,300
-2026-12-02,aksam,Turşu,30
-2026-12-03,kahvalti,Kaşarlı Omlet,190
-2026-12-03,kahvalti,Patates Salatası,160
-2026-12-03,kahvalti,Dereotlu Poğaça,230
-2026-12-03,kahvalti,Krem Peynir,90
-2026-12-03,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-02,kahvalti,Çeyrek Ekmek,
+2026-12-03,kahvalti,Sucuklu Omlet,
+2026-12-03,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-03,kahvalti,Peynirli Milföy Böreği,
+2026-12-03,kahvalti,Kaşar Peyniri,
+2026-12-03,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-03,kahvalti,500 ml Su,
-2026-12-03,kahvalti,Çeyrek Ekmek,150
-2026-12-03,aksam,Domates Çorbası,120
-2026-12-03,aksam,Fırın Köfte,380
-2026-12-03,aksam,Makarna,290
-2026-12-03,aksam,Mevsim Salata,80
-2026-12-04,kahvalti,Haşlanmış Yumurta,80
-2026-12-04,kahvalti,Domates / Salatalık,30
-2026-12-04,kahvalti,Zeytinli Açma,260
-2026-12-04,kahvalti,Beyaz Peynir,120
-2026-12-04,kahvalti,Bal / Tereyağı,150
+2026-12-03,kahvalti,Çeyrek Ekmek,
+2026-12-04,kahvalti,Haşlanmış Yumurta,
+2026-12-04,kahvalti,Patates Kızartması,
+2026-12-04,kahvalti,Zeytinli/Peynirli Açma,
+2026-12-04,kahvalti,Beyaz Peynir,
+2026-12-04,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-04,kahvalti,500 ml Su,
-2026-12-04,kahvalti,Çeyrek Ekmek,150
-2026-12-04,aksam,Yayla Çorbası,140
-2026-12-04,aksam,Etli Nohut,330
-2026-12-04,aksam,Bulgur Pilavı,280
-2026-12-04,aksam,Sütlaç,250
-2026-12-05,kahvalti,Sucuklu Yumurta,260
-2026-12-05,kahvalti,Soslu Karışık Kızartma,220
-2026-12-05,kahvalti,Peynirli Börek,250
-2026-12-05,kahvalti,Kaşar Peyniri,110
-2026-12-05,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-04,kahvalti,Çeyrek Ekmek,
+2026-12-05,kahvalti,Peynirli Omlet,
+2026-12-05,kahvalti,Soslu Karışık Kızartma,
+2026-12-05,kahvalti,Domates, Salatalık,
+2026-12-05,kahvalti,Labne Peynir,
+2026-12-05,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-05,kahvalti,500 ml Su,
-2026-12-05,kahvalti,Çeyrek Ekmek,150
-2026-12-05,aksam,Tarhana Çorbası,130
-2026-12-05,aksam,Tavuk Baget,400
-2026-12-05,aksam,Pirinç Pilavı,300
-2026-12-05,aksam,Cacık,90
-2026-12-06,kahvalti,Haşlanmış Yumurta,80
-2026-12-06,kahvalti,Patates Kavurması,180
-2026-12-06,kahvalti,Peynirli Poğaça,230
-2026-12-06,kahvalti,Beyaz Peynir,120
-2026-12-06,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-05,kahvalti,Çeyrek Ekmek,
+2026-12-06,kahvalti,Haşlanmış Yumurta,
+2026-12-06,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-06,kahvalti,Karışık Pizza,
+2026-12-06,kahvalti,Kaşar Peyniri,
+2026-12-06,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-06,kahvalti,500 ml Su,
-2026-12-06,kahvalti,Çeyrek Ekmek,150
-2026-12-06,aksam,Sebze Çorbası,110
-2026-12-06,aksam,Etli Türlü,300
-2026-12-06,aksam,Erişte,280
-2026-12-06,aksam,Revani,300
-2026-12-07,kahvalti,Menemen,150
-2026-12-07,kahvalti,Patates Kızartması,210
-2026-12-07,kahvalti,Simit,280
-2026-12-07,kahvalti,Kaşar Peyniri,110
-2026-12-07,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-06,kahvalti,Çeyrek Ekmek,
+2026-12-07,kahvalti,Sade Omlet,
+2026-12-07,kahvalti,Patates Salatası,
+2026-12-07,kahvalti,Peynirli/Ispanaklı Börek,
+2026-12-07,kahvalti,Beyaz Peynir,
+2026-12-07,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-07,kahvalti,500 ml Su,
-2026-12-07,kahvalti,Çeyrek Ekmek,150
-2026-12-07,aksam,Mantar Çorbası,120
-2026-12-07,aksam,Izgara Köfte,380
-2026-12-07,aksam,Bulgur Pilavı,280
-2026-12-07,aksam,Ayran,70
-2026-12-08,kahvalti,Kaşarlı Omlet,190
-2026-12-08,kahvalti,Patates Salatası,160
-2026-12-08,kahvalti,Dereotlu Poğaça,230
-2026-12-08,kahvalti,Krem Peynir,90
-2026-12-08,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-07,kahvalti,Çeyrek Ekmek,
+2026-12-08,kahvalti,Haşlanmış Yumurta,
+2026-12-08,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-08,kahvalti,Pankek+Bal+Tereyağ,
+2026-12-08,kahvalti,Yöresel Peynir,
+2026-12-08,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-08,kahvalti,500 ml Su,
-2026-12-08,kahvalti,Çeyrek Ekmek,150
-2026-12-08,aksam,Mercimek Çorbası,170
-2026-12-08,aksam,Tavuk Sote,330
-2026-12-08,aksam,Bulgur Pilavı,280
-2026-12-08,aksam,Ayran,70
-2026-12-09,kahvalti,Haşlanmış Yumurta,80
-2026-12-09,kahvalti,Domates / Salatalık,30
-2026-12-09,kahvalti,Zeytinli Açma,260
-2026-12-09,kahvalti,Beyaz Peynir,120
-2026-12-09,kahvalti,Bal / Tereyağı,150
+2026-12-08,kahvalti,Çeyrek Ekmek,
+2026-12-09,kahvalti,Menemen,
+2026-12-09,kahvalti,Patates Kızartması,
+2026-12-09,kahvalti,Sosisli Milföy Börek,
+2026-12-09,kahvalti,Beyaz Peynir,
+2026-12-09,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-09,kahvalti,500 ml Su,
-2026-12-09,kahvalti,Çeyrek Ekmek,150
-2026-12-09,aksam,Ezogelin Çorbası,150
-2026-12-09,aksam,Etli Kuru Fasulye,350
-2026-12-09,aksam,Pirinç Pilavı,300
-2026-12-09,aksam,Turşu,30
-2026-12-10,kahvalti,Sucuklu Yumurta,260
-2026-12-10,kahvalti,Soslu Karışık Kızartma,220
-2026-12-10,kahvalti,Peynirli Börek,250
-2026-12-10,kahvalti,Kaşar Peyniri,110
-2026-12-10,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-09,kahvalti,Çeyrek Ekmek,
+2026-12-10,kahvalti,Haşlanmış Yumurta,
+2026-12-10,kahvalti,Salçalı Sosis,
+2026-12-10,kahvalti,Sade Poğaça,
+2026-12-10,kahvalti,Kaşar Peyniri,
+2026-12-10,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-10,kahvalti,500 ml Su,
-2026-12-10,kahvalti,Çeyrek Ekmek,150
-2026-12-10,aksam,Domates Çorbası,120
-2026-12-10,aksam,Fırın Köfte,380
-2026-12-10,aksam,Makarna,290
-2026-12-10,aksam,Mevsim Salata,80
-2026-12-11,kahvalti,Haşlanmış Yumurta,80
-2026-12-11,kahvalti,Patates Kavurması,180
-2026-12-11,kahvalti,Peynirli Poğaça,230
-2026-12-11,kahvalti,Beyaz Peynir,120
-2026-12-11,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-10,kahvalti,Çeyrek Ekmek,
+2026-12-11,kahvalti,Kaşarlı Omlet,
+2026-12-11,kahvalti,Haşlanmış Patates+Domates-Salatalık,
+2026-12-11,kahvalti,Peynirli/Ispanaklı Börek,
+2026-12-11,kahvalti,Beyaz Peynir,
+2026-12-11,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-11,kahvalti,500 ml Su,
-2026-12-11,kahvalti,Çeyrek Ekmek,150
-2026-12-11,aksam,Yayla Çorbası,140
-2026-12-11,aksam,Etli Nohut,330
-2026-12-11,aksam,Bulgur Pilavı,280
-2026-12-11,aksam,Sütlaç,250
-2026-12-12,kahvalti,Menemen,150
-2026-12-12,kahvalti,Patates Kızartması,210
-2026-12-12,kahvalti,Simit,280
-2026-12-12,kahvalti,Kaşar Peyniri,110
-2026-12-12,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-11,kahvalti,Çeyrek Ekmek,
+2026-12-12,kahvalti,Haşlanmış Yumurta,
+2026-12-12,kahvalti,Soslu Biber Kızartması,
+2026-12-12,kahvalti,Simit,
+2026-12-12,kahvalti,Krem Peynir,
+2026-12-12,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-12,kahvalti,500 ml Su,
-2026-12-12,kahvalti,Çeyrek Ekmek,150
-2026-12-12,aksam,Tarhana Çorbası,130
-2026-12-12,aksam,Tavuk Baget,400
-2026-12-12,aksam,Pirinç Pilavı,300
-2026-12-12,aksam,Cacık,90
-2026-12-13,kahvalti,Kaşarlı Omlet,190
-2026-12-13,kahvalti,Patates Salatası,160
-2026-12-13,kahvalti,Dereotlu Poğaça,230
-2026-12-13,kahvalti,Krem Peynir,90
-2026-12-13,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-12,kahvalti,Çeyrek Ekmek,
+2026-12-13,kahvalti,Sucuklu Omlet,
+2026-12-13,kahvalti,Patates Kroket,
+2026-12-13,kahvalti,Mozaik Kek,
+2026-12-13,kahvalti,Beyaz Peynir,
+2026-12-13,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-13,kahvalti,500 ml Su,
-2026-12-13,kahvalti,Çeyrek Ekmek,150
-2026-12-13,aksam,Sebze Çorbası,110
-2026-12-13,aksam,Etli Türlü,300
-2026-12-13,aksam,Erişte,280
-2026-12-13,aksam,Revani,300
-2026-12-14,kahvalti,Haşlanmış Yumurta,80
-2026-12-14,kahvalti,Domates / Salatalık,30
-2026-12-14,kahvalti,Zeytinli Açma,260
-2026-12-14,kahvalti,Beyaz Peynir,120
-2026-12-14,kahvalti,Bal / Tereyağı,150
+2026-12-13,kahvalti,Çeyrek Ekmek,
+2026-12-14,kahvalti,Haşlanmış Yumurta,
+2026-12-14,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-14,kahvalti,Sade Poğaça+Reçel,
+2026-12-14,kahvalti,Kaşar Peyniri,
+2026-12-14,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-14,kahvalti,500 ml Su,
-2026-12-14,kahvalti,Çeyrek Ekmek,150
-2026-12-14,aksam,Mantar Çorbası,120
-2026-12-14,aksam,Izgara Köfte,380
-2026-12-14,aksam,Bulgur Pilavı,280
-2026-12-14,aksam,Ayran,70
-2026-12-15,kahvalti,Sucuklu Yumurta,260
-2026-12-15,kahvalti,Soslu Karışık Kızartma,220
-2026-12-15,kahvalti,Peynirli Börek,250
-2026-12-15,kahvalti,Kaşar Peyniri,110
-2026-12-15,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-14,kahvalti,Çeyrek Ekmek,
+2026-12-15,kahvalti,Sade Omlet,
+2026-12-15,kahvalti,Patates Kızartması,
+2026-12-15,kahvalti,Peynirli Milföy Böreği,
+2026-12-15,kahvalti,Beyaz Peynir,
+2026-12-15,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-15,kahvalti,500 ml Su,
-2026-12-15,kahvalti,Çeyrek Ekmek,150
-2026-12-15,aksam,Mercimek Çorbası,170
-2026-12-15,aksam,Tavuk Sote,330
-2026-12-15,aksam,Bulgur Pilavı,280
-2026-12-15,aksam,Ayran,70
-2026-12-16,kahvalti,Haşlanmış Yumurta,80
-2026-12-16,kahvalti,Patates Kavurması,180
-2026-12-16,kahvalti,Peynirli Poğaça,230
-2026-12-16,kahvalti,Beyaz Peynir,120
-2026-12-16,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-15,kahvalti,Çeyrek Ekmek,
+2026-12-16,kahvalti,Haşlanmış Yumurta,
+2026-12-16,kahvalti,Sosis Kızartması,
+2026-12-16,kahvalti,Simit,
+2026-12-16,kahvalti,Yöresel Peynir,
+2026-12-16,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-16,kahvalti,500 ml Su,
-2026-12-16,kahvalti,Çeyrek Ekmek,150
-2026-12-16,aksam,Ezogelin Çorbası,150
-2026-12-16,aksam,Etli Kuru Fasulye,350
-2026-12-16,aksam,Pirinç Pilavı,300
-2026-12-16,aksam,Turşu,30
-2026-12-17,kahvalti,Menemen,150
-2026-12-17,kahvalti,Patates Kızartması,210
-2026-12-17,kahvalti,Simit,280
-2026-12-17,kahvalti,Kaşar Peyniri,110
-2026-12-17,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-16,kahvalti,Çeyrek Ekmek,
+2026-12-17,kahvalti,Peynirli Omlet,
+2026-12-17,kahvalti,Patates Salatası,
+2026-12-17,kahvalti,Karışık Pizza,
+2026-12-17,kahvalti,Labne Peynir,
+2026-12-17,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-17,kahvalti,500 ml Su,
-2026-12-17,kahvalti,Çeyrek Ekmek,150
-2026-12-17,aksam,Domates Çorbası,120
-2026-12-17,aksam,Fırın Köfte,380
-2026-12-17,aksam,Makarna,290
-2026-12-17,aksam,Mevsim Salata,80
-2026-12-18,kahvalti,Kaşarlı Omlet,190
-2026-12-18,kahvalti,Patates Salatası,160
-2026-12-18,kahvalti,Dereotlu Poğaça,230
-2026-12-18,kahvalti,Krem Peynir,90
-2026-12-18,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-17,kahvalti,Çeyrek Ekmek,
+2026-12-18,kahvalti,Haşlanmış Yumurta,
+2026-12-18,kahvalti,Soslu Karışık Kızartma,
+2026-12-18,kahvalti,Dere Otlu Poğaça,
+2026-12-18,kahvalti,Beyaz Peynir,
+2026-12-18,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-18,kahvalti,500 ml Su,
-2026-12-18,kahvalti,Çeyrek Ekmek,150
-2026-12-18,aksam,Yayla Çorbası,140
-2026-12-18,aksam,Etli Nohut,330
-2026-12-18,aksam,Bulgur Pilavı,280
-2026-12-18,aksam,Sütlaç,250
-2026-12-19,kahvalti,Haşlanmış Yumurta,80
-2026-12-19,kahvalti,Domates / Salatalık,30
-2026-12-19,kahvalti,Zeytinli Açma,260
-2026-12-19,kahvalti,Beyaz Peynir,120
-2026-12-19,kahvalti,Bal / Tereyağı,150
+2026-12-18,kahvalti,Çeyrek Ekmek,
+2026-12-19,kahvalti,Sade Omlet,
+2026-12-19,kahvalti,Karışık Pizza,
+2026-12-19,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-19,kahvalti,Kaşar Peyniri,
+2026-12-19,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-19,kahvalti,500 ml Su,
-2026-12-19,kahvalti,Çeyrek Ekmek,150
-2026-12-19,aksam,Tarhana Çorbası,130
-2026-12-19,aksam,Tavuk Baget,400
-2026-12-19,aksam,Pirinç Pilavı,300
-2026-12-19,aksam,Cacık,90
-2026-12-20,kahvalti,Sucuklu Yumurta,260
-2026-12-20,kahvalti,Soslu Karışık Kızartma,220
-2026-12-20,kahvalti,Peynirli Börek,250
-2026-12-20,kahvalti,Kaşar Peyniri,110
-2026-12-20,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-19,kahvalti,Çeyrek Ekmek,
+2026-12-20,kahvalti,Haşlanmış Yumurta,
+2026-12-20,kahvalti,Patates Kavurması,
+2026-12-20,kahvalti,Pişi+Domates-Salatalık,
+2026-12-20,kahvalti,Beyaz Peynir,
+2026-12-20,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-20,kahvalti,500 ml Su,
-2026-12-20,kahvalti,Çeyrek Ekmek,150
-2026-12-20,aksam,Sebze Çorbası,110
-2026-12-20,aksam,Etli Türlü,300
-2026-12-20,aksam,Erişte,280
-2026-12-20,aksam,Revani,300
-2026-12-21,kahvalti,Haşlanmış Yumurta,80
-2026-12-21,kahvalti,Patates Kavurması,180
-2026-12-21,kahvalti,Peynirli Poğaça,230
-2026-12-21,kahvalti,Beyaz Peynir,120
-2026-12-21,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-20,kahvalti,Çeyrek Ekmek,
+2026-12-21,kahvalti,Kaşarlı Omlet,
+2026-12-21,kahvalti,Salçalı Sosis,
+2026-12-21,kahvalti,Sade Kek,
+2026-12-21,kahvalti,Kaşar Peyniri,
+2026-12-21,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-21,kahvalti,500 ml Su,
-2026-12-21,kahvalti,Çeyrek Ekmek,150
-2026-12-21,aksam,Mantar Çorbası,120
-2026-12-21,aksam,Izgara Köfte,380
-2026-12-21,aksam,Bulgur Pilavı,280
-2026-12-21,aksam,Ayran,70
-2026-12-22,kahvalti,Menemen,150
-2026-12-22,kahvalti,Patates Kızartması,210
-2026-12-22,kahvalti,Simit,280
-2026-12-22,kahvalti,Kaşar Peyniri,110
-2026-12-22,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-21,kahvalti,Çeyrek Ekmek,
+2026-12-22,kahvalti,Haşlanmış Yumurta,
+2026-12-22,kahvalti,Patates Kızartması,
+2026-12-22,kahvalti,Zeytinli/Peynirli Açma,
+2026-12-22,kahvalti,Beyaz Peynir,
+2026-12-22,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-22,kahvalti,500 ml Su,
-2026-12-22,kahvalti,Çeyrek Ekmek,150
-2026-12-22,aksam,Mercimek Çorbası,170
-2026-12-22,aksam,Tavuk Sote,330
-2026-12-22,aksam,Bulgur Pilavı,280
-2026-12-22,aksam,Ayran,70
-2026-12-23,kahvalti,Kaşarlı Omlet,190
-2026-12-23,kahvalti,Patates Salatası,160
-2026-12-23,kahvalti,Dereotlu Poğaça,230
-2026-12-23,kahvalti,Krem Peynir,90
-2026-12-23,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-22,kahvalti,Çeyrek Ekmek,
+2026-12-23,kahvalti,Menemen,
+2026-12-23,kahvalti,Karışık Pizza,
+2026-12-23,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-23,kahvalti,Krem Peynir,
+2026-12-23,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-23,kahvalti,500 ml Su,
-2026-12-23,kahvalti,Çeyrek Ekmek,150
-2026-12-23,aksam,Ezogelin Çorbası,150
-2026-12-23,aksam,Etli Kuru Fasulye,350
-2026-12-23,aksam,Pirinç Pilavı,300
-2026-12-23,aksam,Turşu,30
-2026-12-24,kahvalti,Haşlanmış Yumurta,80
-2026-12-24,kahvalti,Domates / Salatalık,30
-2026-12-24,kahvalti,Zeytinli Açma,260
-2026-12-24,kahvalti,Beyaz Peynir,120
-2026-12-24,kahvalti,Bal / Tereyağı,150
+2026-12-23,kahvalti,Çeyrek Ekmek,
+2026-12-24,kahvalti,Haşlanmış Yumurta+Domates-Salatalık,
+2026-12-24,kahvalti,Nugget,
+2026-12-24,kahvalti,Simit,
+2026-12-24,kahvalti,Kaşar Peyniri,
+2026-12-24,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-24,kahvalti,500 ml Su,
-2026-12-24,kahvalti,Çeyrek Ekmek,150
-2026-12-24,aksam,Domates Çorbası,120
-2026-12-24,aksam,Fırın Köfte,380
-2026-12-24,aksam,Makarna,290
-2026-12-24,aksam,Mevsim Salata,80
-2026-12-25,kahvalti,Sucuklu Yumurta,260
-2026-12-25,kahvalti,Soslu Karışık Kızartma,220
-2026-12-25,kahvalti,Peynirli Börek,250
-2026-12-25,kahvalti,Kaşar Peyniri,110
-2026-12-25,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-24,kahvalti,Çeyrek Ekmek,
+2026-12-25,kahvalti,Sade Omlet,
+2026-12-25,kahvalti,Patates Kroket,
+2026-12-25,kahvalti,Pankek+Sürülebilir Çikolata,
+2026-12-25,kahvalti,Yöresel Peynir,
+2026-12-25,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-25,kahvalti,500 ml Su,
-2026-12-25,kahvalti,Çeyrek Ekmek,150
-2026-12-25,aksam,Yayla Çorbası,140
-2026-12-25,aksam,Etli Nohut,330
-2026-12-25,aksam,Bulgur Pilavı,280
-2026-12-25,aksam,Sütlaç,250
-2026-12-26,kahvalti,Haşlanmış Yumurta,80
-2026-12-26,kahvalti,Patates Kavurması,180
-2026-12-26,kahvalti,Peynirli Poğaça,230
-2026-12-26,kahvalti,Beyaz Peynir,120
-2026-12-26,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-25,kahvalti,Çeyrek Ekmek,
+2026-12-26,kahvalti,Haşlanmış Yumurta,
+2026-12-26,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-26,kahvalti,Sade Poğaça+Bal+Tereyağ,
+2026-12-26,kahvalti,Beyaz Peynir,
+2026-12-26,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-26,kahvalti,500 ml Su,
-2026-12-26,kahvalti,Çeyrek Ekmek,150
-2026-12-26,aksam,Tarhana Çorbası,130
-2026-12-26,aksam,Tavuk Baget,400
-2026-12-26,aksam,Pirinç Pilavı,300
-2026-12-26,aksam,Cacık,90
-2026-12-27,kahvalti,Menemen,150
-2026-12-27,kahvalti,Patates Kızartması,210
-2026-12-27,kahvalti,Simit,280
-2026-12-27,kahvalti,Kaşar Peyniri,110
-2026-12-27,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-26,kahvalti,Çeyrek Ekmek,
+2026-12-27,kahvalti,Peynirli Omlet,
+2026-12-27,kahvalti,Patates Salatası,
+2026-12-27,kahvalti,Sosisli Milföy Börek,
+2026-12-27,kahvalti,Kaşar Peyniri,
+2026-12-27,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-27,kahvalti,500 ml Su,
-2026-12-27,kahvalti,Çeyrek Ekmek,150
-2026-12-27,aksam,Sebze Çorbası,110
-2026-12-27,aksam,Etli Türlü,300
-2026-12-27,aksam,Erişte,280
-2026-12-27,aksam,Revani,300
-2026-12-28,kahvalti,Kaşarlı Omlet,190
-2026-12-28,kahvalti,Patates Salatası,160
-2026-12-28,kahvalti,Dereotlu Poğaça,230
-2026-12-28,kahvalti,Krem Peynir,90
-2026-12-28,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-27,kahvalti,Çeyrek Ekmek,
+2026-12-28,kahvalti,Haşlanmış Yumurta,
+2026-12-28,kahvalti,Sosis Kızartması,
+2026-12-28,kahvalti,Dere Otlu Poğaça,
+2026-12-28,kahvalti,Yöresel Peynir,
+2026-12-28,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-28,kahvalti,500 ml Su,
-2026-12-28,kahvalti,Çeyrek Ekmek,150
-2026-12-28,aksam,Mantar Çorbası,120
-2026-12-28,aksam,Izgara Köfte,380
-2026-12-28,aksam,Bulgur Pilavı,280
-2026-12-28,aksam,Ayran,70
-2026-12-29,kahvalti,Haşlanmış Yumurta,80
-2026-12-29,kahvalti,Domates / Salatalık,30
-2026-12-29,kahvalti,Zeytinli Açma,260
-2026-12-29,kahvalti,Beyaz Peynir,120
-2026-12-29,kahvalti,Bal / Tereyağı,150
+2026-12-28,kahvalti,Çeyrek Ekmek,
+2026-12-29,kahvalti,Sucuklu Omlet,
+2026-12-29,kahvalti,Patates Kavurması,
+2026-12-29,kahvalti,Pişi+Reçel,
+2026-12-29,kahvalti,Beyaz Peynir,
+2026-12-29,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-29,kahvalti,500 ml Su,
-2026-12-29,kahvalti,Çeyrek Ekmek,150
-2026-12-29,aksam,Mercimek Çorbası,170
-2026-12-29,aksam,Tavuk Sote,330
-2026-12-29,aksam,Bulgur Pilavı,280
-2026-12-29,aksam,Ayran,70
-2026-12-30,kahvalti,Sucuklu Yumurta,260
-2026-12-30,kahvalti,Soslu Karışık Kızartma,220
-2026-12-30,kahvalti,Peynirli Börek,250
-2026-12-30,kahvalti,Kaşar Peyniri,110
-2026-12-30,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-29,kahvalti,Çeyrek Ekmek,
+2026-12-30,kahvalti,Haşlanmış Yumurta,
+2026-12-30,kahvalti,Mevsim Sebzeleri Söğüş,
+2026-12-30,kahvalti,Karışık Pizza,
+2026-12-30,kahvalti,Labne Peynir,
+2026-12-30,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-30,kahvalti,500 ml Su,
-2026-12-30,kahvalti,Çeyrek Ekmek,150
-2026-12-30,aksam,Ezogelin Çorbası,150
-2026-12-30,aksam,Etli Kuru Fasulye,350
-2026-12-30,aksam,Pirinç Pilavı,300
-2026-12-30,aksam,Turşu,30
-2026-12-31,kahvalti,Haşlanmış Yumurta,80
-2026-12-31,kahvalti,Patates Kavurması,180
-2026-12-31,kahvalti,Peynirli Poğaça,230
-2026-12-31,kahvalti,Beyaz Peynir,120
-2026-12-31,kahvalti,Siyah / Yeşil Zeytin,60
+2026-12-30,kahvalti,Çeyrek Ekmek,
+2026-12-31,kahvalti,Kaşarlı Omlet,
+2026-12-31,kahvalti,Patates Kızartması,
+2026-12-31,kahvalti,Peynirli/Ispanaklı Börek,
+2026-12-31,kahvalti,Beyaz Peynir,
+2026-12-31,kahvalti,Siyah/Yeşil Zeytin,
 2026-12-31,kahvalti,500 ml Su,
-2026-12-31,kahvalti,Çeyrek Ekmek,150
-2026-12-31,aksam,Domates Çorbası,120
-2026-12-31,aksam,Fırın Köfte,380
-2026-12-31,aksam,Makarna,290
-2026-12-31,aksam,Mevsim Salata,80
+2026-12-31,kahvalti,Çeyrek Ekmek,
