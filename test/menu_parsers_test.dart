@@ -61,6 +61,19 @@ void main() {
       expect(FoodNormalizer.parse('HÜNKAR BEĞENDİ')!.isVegetarian, isFalse);
     });
 
+    test('omlet ve kroket etli sayılmaz (kelime içindeki "et")', () {
+      expect(FoodNormalizer.parse('Sade Omlet')!.isVegetarian, isTrue);
+      expect(FoodNormalizer.parse('Patates Kroket')!.isVegetarian, isTrue);
+      expect(FoodNormalizer.parse('ETLİ NOHUT')!.isVegetarian, isFalse);
+      expect(FoodNormalizer.parse('SEBZELİ ET SOTE')!.isVegetarian, isFalse);
+    });
+
+    test('yumurtalı yemek söğüşle birlikte de ana yemektir', () {
+      final item = FoodNormalizer.parse('Haşlanmış Yumurta+Domates-Salatalık')!;
+      expect(item.name, 'Haşlanmış Yumurta + Domates-Salatalık');
+      expect(item.category, FoodCategory.mainDish);
+    });
+
     test('birimleri küçük harf bırakır', () {
       expect(FoodNormalizer.parse('500 ML SU')!.name, '500 ml Su');
     });

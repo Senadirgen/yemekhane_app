@@ -10,6 +10,7 @@ class FoodNormalizer {
   static final _vegPrefix = RegExp(r'^V\s*\.\s*');
   static final _spaces = RegExp(r'\s+');
   static final _slash = RegExp(r'\s*/\s*');
+  static final _plus = RegExp(r'\s*\+\s*');
   static final _note = RegExp(r'^(.*?)\s*\((.*)\)$');
 
   /// Menü içine yanlışlıkla yazılmış başlıklar ("AKŞAM" gibi); atlanır.
@@ -19,8 +20,8 @@ class FoodNormalizer {
   static const _typos = {'AYRNA': 'AYRAN'};
 
   static const _meatWords = [
-    'et ',
-    'etli',
+    ' et ',
+    ' etli',
     'tavuk',
     'piliç',
     'köfte',
@@ -35,7 +36,7 @@ class FoodNormalizer {
     'balık',
     'hamsi',
     'somon',
-    'ton ',
+    ' ton ',
     'hindi',
     'döner',
     'kuşbaşı',
@@ -53,6 +54,7 @@ class FoodNormalizer {
     'antrikot',
     'rosto',
     'çöp şiş',
+    'karışık pizza',
     'hünkar',
     'düğün çorba',
     'işkembe',
@@ -85,6 +87,8 @@ class FoodNormalizer {
     'börülce',
     'bezelye',
   ];
+
+  static const _eggWords = ['yumurta', 'omlet', 'menemen'];
 
   static const _dessertOrDrinkWords = [
     'ayran',
@@ -174,7 +178,7 @@ class FoodNormalizer {
     }
 
     _typos.forEach((wrong, right) => text = text.replaceAll(wrong, right));
-    text = text.replaceAll(_slash, ' / ');
+    text = text.replaceAll(_slash, ' / ').replaceAll(_plus, ' + ');
     if (text.isEmpty || _headerWords.contains(turkishLower(text))) return null;
 
     final name = _prettify(text);
@@ -207,6 +211,8 @@ class FoodNormalizer {
     if (_containsAny(' $firstPart ', _dessertOrDrinkWords) && !hasMeat) {
       return FoodCategory.dessertOrDrink;
     }
+    // Yumurtalı yemekler yanında söğüş olsa da ana yemektir.
+    if (_containsAny(lower, _eggWords)) return FoodCategory.mainDish;
     if (_containsAny(lower, _sideWords) && !hasMeat) {
       return FoodCategory.sideDish;
     }
@@ -252,7 +258,11 @@ class FoodNormalizer {
         capitalizeNext = false;
       } else {
         buffer.write(char);
-        if (char == ' ' || char == '/' || char == '(' || char == '-') {
+        if (char == ' ' ||
+            char == '/' ||
+            char == '(' ||
+            char == '-' ||
+            char == '+') {
           capitalizeNext = true;
         } else if (RegExp(r'[a-zçğıöşüâîû0-9]').hasMatch(char)) {
           capitalizeNext = false;
