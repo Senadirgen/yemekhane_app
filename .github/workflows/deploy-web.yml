@@ -1,0 +1,46 @@
+# Web sürümünü GitHub Pages'e yayınlar:
+#   https://senadirgen.github.io/yemekhane_app/
+# İlk sefer için: repo Settings > Pages > Source = "GitHub Actions".
+# Sadece kod değişince çalışır; menü verisi değişince yeniden derlemeye gerek
+# yok, çünkü web sürümü de veriyi her açılışta data/ klasöründen okur.
+name: Web sürümünü yayınla
+
+on:
+  push:
+    branches: [main]
+    paths: ["lib/**", "web/**", "pubspec.yaml", "pubspec.lock"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release --base-href /yemekhane_app/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

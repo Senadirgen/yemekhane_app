@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../data/models/daily_menu_model.dart';
@@ -37,7 +38,32 @@ class _HomePageState extends State<HomePage> {
                 }
 
                 if (state.errorMessage != null) {
-                  return Center(child: Text(state.errorMessage!));
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.wifi_off_rounded,
+                            size: 40,
+                            color: Colors.grey,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            state.errorMessage!,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 16),
+                          FilledButton(
+                            onPressed: () =>
+                                context.read<MenuCubit>().loadMenus(),
+                            child: const Text('Tekrar dene'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
                 }
 
                 return Column(
@@ -99,9 +125,9 @@ class _HomePageState extends State<HomePage> {
                                 ? Icons.light_mode_rounded
                                 : Icons.dark_mode_rounded,
                             color: colors.ytuPrimary,
-                            onTap: () => context
-                                .read<ThemeCubit>()
-                                .toggleTheme(Theme.of(context).brightness),
+                            onTap: () => context.read<ThemeCubit>().toggleTheme(
+                              Theme.of(context).brightness,
+                            ),
                           ),
                         ],
                       ),
@@ -164,307 +190,338 @@ class _MenuFeedView extends StatelessWidget {
     final currentMenu = state.selectedMenu;
 
     if (currentMenu == null) {
-      return const Center(child: Text('Menü verisi bulunamadı.'));
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(32),
+          child: Text(
+            'Bugün ve sonrası için henüz yayınlanmış menü yok.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
     }
 
-    final fullDateText =
-        DateFormat('d MMMM, EEEE', 'tr_TR').format(currentMenu.date);
+    final fullDateText = DateFormat(
+      'd MMMM, EEEE',
+      'tr_TR',
+    ).format(currentMenu.date);
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-      children: [
-        Container(
-          padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                colors.accentGradientStart,
-                colors.accentGradientEnd,
+    final ytuMeal = state.ytuMeal;
+    final kykMeal = state.kykMeal;
+    final isDaytime = state.mealSlot == MealSlot.daytime;
+
+    return RefreshIndicator(
+      onRefresh: () => context.read<MenuCubit>().loadMenus(),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [colors.accentGradientStart, colors.accentGradientEnd],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF163020).withValues(alpha: 0.22),
+                  blurRadius: 20,
+                  offset: const Offset(0, 10),
+                ),
               ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(28),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF163020).withValues(alpha: 0.22),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      fullDateText,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  if (currentMenu.ytuMenu != null)
-                    Text(
-                      'YTÜ ${currentMenu.ytuMenu!.totalCalories} kcal',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.85),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Bugün Menüde Ne Var?',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Yıldız Teknik ve KYK günlük öğünleri tek ekranda.',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 13,
-                ),
-              ),
-              const SizedBox(height: 18),
-              SizedBox(
-                height: 62,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: state.menus.length,
-                  itemBuilder: (context, index) {
-                    final date = state.menus[index].date;
-                    final isSelected = index == state.selectedDayIndex;
-                    final dayName = DateFormat('E', 'tr_TR').format(date);
-
-                    return GestureDetector(
-                      onTap: () => context.read<MenuCubit>().selectDay(index),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        width: 52,
-                        margin: const EdgeInsets.only(right: 8),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? Colors.white
-                              : Colors.white.withValues(alpha: 0.10),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              dayName,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: isSelected
-                                    ? const Color(0xFF163020)
-                                    : Colors.white.withValues(alpha: 0.7),
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              '${date.day}',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                color: isSelected
-                                    ? const Color(0xFF163020)
-                                    : Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        Row(
-          children: [
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color(0xFF171B19)
-                      : const Color(0xFFE7E5E4).withValues(alpha: 0.65),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _PillTab(
-                      label: 'Tümü',
-                      isSelected: state.sourceFilter == MenuSourceFilter.all,
-                      activeColor: colors.ytuPrimary,
-                      onTap: () => context
-                          .read<MenuCubit>()
-                          .selectSource(MenuSourceFilter.all),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        fullDateText,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
-                    _PillTab(
-                      label: 'YTÜ',
-                      isSelected: state.sourceFilter == MenuSourceFilter.ytu,
-                      activeColor: colors.ytuPrimary,
-                      onTap: () => context
-                          .read<MenuCubit>()
-                          .selectSource(MenuSourceFilter.ytu),
-                    ),
-                    _PillTab(
-                      label: 'KYK',
-                      isSelected: state.sourceFilter == MenuSourceFilter.kyk,
-                      activeColor: colors.ytuPrimary,
-                      onTap: () => context
-                          .read<MenuCubit>()
-                          .selectSource(MenuSourceFilter.kyk),
-                    ),
+                    if (ytuMeal != null && ytuMeal.totalCalories > 0)
+                      Text(
+                        'YTÜ ${ytuMeal.totalCalories} kcal',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                   ],
                 ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            GestureDetector(
-              onTap: () => context.read<MenuCubit>().toggleVegetarianFilter(),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-                decoration: BoxDecoration(
-                  color: state.onlyVegetarian
-                      ? colors.ytuContainer
-                      : (isDark ? const Color(0xFF171B19) : Colors.white),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: state.onlyVegetarian
-                        ? colors.ytuPrimary
-                        : (isDark
-                            ? const Color(0xFF262B28)
-                            : const Color(0xFFE7E5E4)),
+                const SizedBox(height: 16),
+                const Text(
+                  'Bugün Menüde Ne Var?',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.eco_outlined,
-                      size: 16,
+                const SizedBox(height: 4),
+                Text(
+                  'Yıldız Teknik ve KYK günlük öğünleri tek ekranda.',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.8),
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                SizedBox(
+                  height: 62,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: state.menus.length,
+                    itemBuilder: (context, index) {
+                      final date = state.menus[index].date;
+                      final isSelected = index == state.selectedDayIndex;
+                      final dayName = DateFormat('E', 'tr_TR').format(date);
+
+                      return GestureDetector(
+                        onTap: () => context.read<MenuCubit>().selectDay(index),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          width: 52,
+                          margin: const EdgeInsets.only(right: 8),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? Colors.white
+                                : Colors.white.withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                dayName,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: isSelected
+                                      ? const Color(0xFF163020)
+                                      : Colors.white.withValues(alpha: 0.7),
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                '${date.day}',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  color: isSelected
+                                      ? const Color(0xFF163020)
+                                      : Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? const Color(0xFF171B19)
+                        : const Color(0xFFE7E5E4).withValues(alpha: 0.65),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    children: [
+                      _PillTab(
+                        label: 'Tümü',
+                        isSelected: state.sourceFilter == MenuSourceFilter.all,
+                        activeColor: colors.ytuPrimary,
+                        onTap: () => context.read<MenuCubit>().selectSource(
+                          MenuSourceFilter.all,
+                        ),
+                      ),
+                      _PillTab(
+                        label: 'YTÜ',
+                        isSelected: state.sourceFilter == MenuSourceFilter.ytu,
+                        activeColor: colors.ytuPrimary,
+                        onTap: () => context.read<MenuCubit>().selectSource(
+                          MenuSourceFilter.ytu,
+                        ),
+                      ),
+                      _PillTab(
+                        label: 'KYK',
+                        isSelected: state.sourceFilter == MenuSourceFilter.kyk,
+                        activeColor: colors.ytuPrimary,
+                        onTap: () => context.read<MenuCubit>().selectSource(
+                          MenuSourceFilter.kyk,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              GestureDetector(
+                onTap: () => context.read<MenuCubit>().toggleVegetarianFilter(),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 11,
+                  ),
+                  decoration: BoxDecoration(
+                    color: state.onlyVegetarian
+                        ? colors.ytuContainer
+                        : (isDark ? const Color(0xFF171B19) : Colors.white),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
                       color: state.onlyVegetarian
                           ? colors.ytuPrimary
-                          : Colors.grey,
+                          : (isDark
+                                ? const Color(0xFF262B28)
+                                : const Color(0xFFE7E5E4)),
                     ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Veg',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: state.onlyVegetarian ? colors.ytuPrimary : null,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.eco_outlined,
+                        size: 16,
+                        color: state.onlyVegetarian
+                            ? colors.ytuPrimary
+                            : Colors.grey,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 6),
+                      Text(
+                        'Veg',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: state.onlyVegetarian
+                              ? colors.ytuPrimary
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: isDark
+                  ? const Color(0xFF171B19)
+                  : const Color(0xFFE7E5E4).withValues(alpha: 0.65),
+              borderRadius: BorderRadius.circular(16),
             ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        if (state.sourceFilter != MenuSourceFilter.kyk &&
-            currentMenu.ytuMenu != null)
-          _EditorialMenuCard(
-            eyebrow: 'ÜNİVERSİTE YEMEKHANESİ',
-            title: 'Yıldız Teknik Üniversitesi',
-            subtitle: currentMenu.ytuMenu!.serviceHours,
-            accentColor: colors.ytuPrimary,
-            badgeBgColor: colors.ytuContainer,
-            items: _filterItems(
-                currentMenu.ytuMenu!.items, state.onlyVegetarian),
-            onCopy: () => _copyMenu(
-              context,
-              'YTÜ Yemekhane',
-              currentMenu.date,
-              currentMenu.ytuMenu!.items,
+            child: Row(
+              children: [
+                _PillTab(
+                  label: 'Kahvaltı & Öğle',
+                  isSelected: isDaytime,
+                  activeColor: colors.ytuPrimary,
+                  onTap: () => context.read<MenuCubit>().selectMealSlot(
+                    MealSlot.daytime,
+                  ),
+                ),
+                _PillTab(
+                  label: 'Akşam',
+                  isSelected: !isDaytime,
+                  activeColor: colors.ytuPrimary,
+                  onTap: () => context.read<MenuCubit>().selectMealSlot(
+                    MealSlot.evening,
+                  ),
+                ),
+              ],
             ),
           ),
-        if (state.sourceFilter == MenuSourceFilter.all)
           const SizedBox(height: 18),
-        if (state.sourceFilter != MenuSourceFilter.ytu &&
-            currentMenu.kykMenu != null)
-          _EditorialMenuCard(
-            eyebrow: 'KYK YURT YEMEKHANESİ',
-            title: state.kykMealType == KykMealType.breakfast
-                ? 'Sabah Kahvaltısı'
-                : 'Akşam Yemeği',
-            subtitle: state.kykMealType == KykMealType.breakfast
-                ? currentMenu.kykMenu!.breakfastHours
-                : currentMenu.kykMenu!.dinnerHours,
-            accentColor: colors.kykPrimary,
-            badgeBgColor: colors.kykContainer,
-            items: _filterItems(
-              state.kykMealType == KykMealType.breakfast
-                  ? currentMenu.kykMenu!.breakfast
-                  : currentMenu.kykMenu!.dinner,
-              state.onlyVegetarian,
-            ),
-            onCopy: () => _copyMenu(
-              context,
-              state.kykMealType == KykMealType.breakfast
-                  ? 'KYK Sabah Kahvaltısı'
-                  : 'KYK Akşam Yemeği',
-              currentMenu.date,
-              state.kykMealType == KykMealType.breakfast
-                  ? currentMenu.kykMenu!.breakfast
-                  : currentMenu.kykMenu!.dinner,
-            ),
-            trailingWidget: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? const Color(0xFF222724)
-                    : const Color(0xFFF4F4F5),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _MiniToggle(
-                    label: 'Sabah',
-                    selected: state.kykMealType == KykMealType.breakfast,
-                    onTap: () => context
-                        .read<MenuCubit>()
-                        .selectKykMeal(KykMealType.breakfast),
-                  ),
-                  _MiniToggle(
-                    label: 'Akşam',
-                    selected: state.kykMealType == KykMealType.dinner,
-                    onTap: () => context
-                        .read<MenuCubit>()
-                        .selectKykMeal(KykMealType.dinner),
-                  ),
-                ],
+          if (state.sourceFilter != MenuSourceFilter.kyk)
+            _EditorialMenuCard(
+              eyebrow: state.onlyVegetarian
+                  ? 'ÜNİVERSİTE YEMEKHANESİ  •  VEJETARYEN'
+                  : 'ÜNİVERSİTE YEMEKHANESİ',
+              title: isDaytime ? 'YTÜ Öğle Yemeği' : 'YTÜ Akşam Yemeği',
+              subtitle: isDaytime
+                  ? ServiceHours.ytuLunch
+                  : ServiceHours.ytuDinner,
+              accentColor: colors.ytuPrimary,
+              badgeBgColor: colors.ytuContainer,
+              items: ytuMeal?.items ?? const [],
+              emptyText: currentMenu.ytuMenu != null
+                  ? 'Bu öğün için menü yayınlanmamış.'
+                  : currentMenu.date.weekday >= DateTime.saturday
+                  ? 'YTÜ yemekhanesi hafta sonu servis vermiyor.'
+                  : 'YTÜ bu günün menüsünü henüz yayınlamadı.',
+              onCopy: () => _copyMenu(
+                context,
+                isDaytime ? 'YTÜ Öğle Yemeği' : 'YTÜ Akşam Yemeği',
+                currentMenu.date,
+                ytuMeal?.items ?? const [],
               ),
             ),
+          if (state.sourceFilter == MenuSourceFilter.all)
+            const SizedBox(height: 18),
+          if (state.sourceFilter != MenuSourceFilter.ytu)
+            _EditorialMenuCard(
+              eyebrow: currentMenu.kykMenu?.isSample == true
+                  ? 'KYK İSTANBUL  •  ÖRNEK VERİ'
+                  : 'KYK İSTANBUL',
+              title: isDaytime ? 'KYK Kahvaltı' : 'KYK Akşam Yemeği',
+              subtitle: isDaytime
+                  ? ServiceHours.kykBreakfast
+                  : ServiceHours.kykDinner,
+              accentColor: colors.kykPrimary,
+              badgeBgColor: colors.kykContainer,
+              items: _filterItems(
+                kykMeal?.items ?? const [],
+                state.onlyVegetarian,
+              ),
+              emptyText: currentMenu.kykMenu == null
+                  ? 'KYK listesi bu gün için henüz girilmedi.'
+                  : 'Bu filtreye uygun yemek bulunmuyor.',
+              onCopy: () => _copyMenu(
+                context,
+                isDaytime ? 'KYK Kahvaltı' : 'KYK Akşam Yemeği',
+                currentMenu.date,
+                kykMeal?.items ?? const [],
+              ),
+            ),
+          const SizedBox(height: 18),
+          Text(
+            'Resmi bir uygulama değildir. YTÜ menüsü sks.yildiz.edu.tr\'den alınır.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
           ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -481,7 +538,9 @@ class _MenuFeedView extends StatelessWidget {
   ) {
     final formattedDate = DateFormat('d MMMM EEEE', 'tr_TR').format(date);
     final foodList = items.map((e) => '• ${e.name}').join('\n');
-    Clipboard.setData(ClipboardData(text: '$title ($formattedDate)\n$foodList'));
+    Clipboard.setData(
+      ClipboardData(text: '$title ($formattedDate)\n$foodList'),
+    );
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -502,7 +561,7 @@ class _EditorialMenuCard extends StatelessWidget {
   final Color badgeBgColor;
   final List<FoodItem> items;
   final VoidCallback onCopy;
-  final Widget? trailingWidget;
+  final String emptyText;
 
   const _EditorialMenuCard({
     required this.eyebrow,
@@ -512,7 +571,7 @@ class _EditorialMenuCard extends StatelessWidget {
     required this.badgeBgColor,
     required this.items,
     required this.onCopy,
-    this.trailingWidget,
+    this.emptyText = 'Bu filtreye uygun yemek bulunmuyor.',
   });
 
   @override
@@ -561,10 +620,6 @@ class _EditorialMenuCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (trailingWidget != null) ...[
-                  trailingWidget!,
-                  const SizedBox(width: 4),
-                ],
                 IconButton(
                   tooltip: 'Menüyü Kopyala',
                   icon: const Icon(Icons.ios_share_rounded, size: 18),
@@ -575,11 +630,11 @@ class _EditorialMenuCard extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             if (items.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(
-                  'Bu filtreye uygun yemek bulunmuyor.',
-                  style: TextStyle(color: Colors.grey),
+                  emptyText,
+                  style: const TextStyle(color: Colors.grey),
                 ),
               ),
             ...items.asMap().entries.map((entry) {
@@ -744,45 +799,6 @@ class _PillTab extends StatelessWidget {
   }
 }
 
-class _MiniToggle extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _MiniToggle({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: selected
-              ? (isDark ? const Color(0xFF343B37) : Colors.white)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(9),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? null : Colors.grey,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _GlassIconButton extends StatelessWidget {
   final IconData icon;
   final Color color;
@@ -864,11 +880,12 @@ class _InfoTab extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                const _TimeRow(
-                    label: 'Hafta İçi Sabah', time: '06:00 - 12:00'),
+                const _TimeRow(label: 'Hafta İçi Sabah', time: '06:00 - 12:00'),
                 const SizedBox(height: 10),
                 const _TimeRow(
-                    label: 'Hafta Sonu Sabah', time: '06:00 - 12:30'),
+                  label: 'Hafta Sonu Sabah',
+                  time: '06:00 - 12:30',
+                ),
                 const SizedBox(height: 10),
                 const _TimeRow(label: 'Akşam Yemeği', time: '16:00 - 23:00'),
               ],
@@ -892,8 +909,10 @@ class _TimeRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(label, style: const TextStyle(fontSize: 14, color: Colors.grey)),
-        Text(time,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+        Text(
+          time,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+        ),
       ],
     );
   }

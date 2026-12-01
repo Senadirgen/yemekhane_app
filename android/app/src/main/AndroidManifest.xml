@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Menü verisini internetten çekmek için (release sürümünde şart). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="yemekhane_app"
+        android:label="Kampüs Sofra"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
