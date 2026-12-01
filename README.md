@@ -5,6 +5,13 @@ Flutter uygulaması. Android, iOS ve web'de aynı kodla çalışır.
 
 > Resmi bir uygulama değildir. YTÜ menüsü [sks.yildiz.edu.tr](https://sks.yildiz.edu.tr/yemek-menusu)'den alınır.
 
+<p align="center"><img src="docs/screenshot.png" alt="Kampüs Sofra: açık temada öğle, koyu temada akşam menüsü" width="620"></p>
+
+## Kullan
+
+- **Web:** https://senadirgen.github.io/yemekhane_app/
+- **Android:** [Releases](https://github.com/Senadirgen/yemekhane_app/releases/latest) sayfasından son `.apk` dosyasını indirip kur. Telefon "bilinmeyen kaynak" uyarısı verirse kurulum için izin ver. Yeni sürümler eskisinin üzerine kurulur.
+
 ## Veri nereden geliyor?
 
 ```
@@ -52,10 +59,46 @@ flutter test                         # testler
 | `sync-ytu.yml` | `tool/sync_ytu.py` ile YTÜ menüsünü `data/ytu/`'ya yazar, değiştiyse commit atar | Her gün 07:17 ve 13:17 (İstanbul), elle de çalıştırılabilir |
 | `ci.yml` | `flutter analyze` + `flutter test` | Her PR ve `main` push'u |
 | `deploy-web.yml` | Web sürümünü GitHub Pages'e yayınlar | `lib/` veya `web/` değişince |
+| `release.yml` | İmzalı APK derleyip Releases'a ekler | `v*` tag'i push edilince |
 
 **İlk kurulumda bir kez:**
 - Settings → Actions → General → Workflow permissions → **Read and write permissions** (sync işi commit atabilsin diye).
 - Settings → Pages → Source → **GitHub Actions**. Site adresi: `https://senadirgen.github.io/yemekhane_app/`
+
+## Yeni Android sürümü çıkarmak
+
+1. `pubspec.yaml`'daki `version` satırını artır. `+`'dan sonraki sayı her sürümde
+   bir artmalı (ör. `1.0.0+1` → `1.1.0+2`), yoksa telefon güncellemeyi kurmaz.
+2. Commit + push, sonra tag at:
+   ```bash
+   git tag v1.1.0
+   git push origin v1.1.0
+   ```
+3. Actions sekmesinde "Android sürümü yayınla" biter, APK Releases sayfasına düşer.
+
+### İmza anahtarı (sadece bir kez, ilk sürümden önce)
+
+Tüm sürümler aynı anahtarla imzalanmalı; yoksa telefonlar güncellemeyi reddeder
+ve kullanıcı uygulamayı silip yeniden kurmak zorunda kalır. Anahtar **asla** repoya
+konmaz, GitHub Secrets'ta durur.
+
+1. Anahtarı üret (Java/Android Studio kurulu bir bilgisayarda; şifre sorar, unutma):
+   ```bash
+   keytool -genkeypair -v -keystore upload-keystore.jks -storetype PKCS12 \
+     -keyalg RSA -keysize 2048 -validity 10000 -alias upload -dname "CN=Kampus Sofra"
+   ```
+2. Dosyayı base64 metne çevir:
+   - Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload-keystore.jks")) | Set-Clipboard`
+   - Linux/macOS: `base64 -w0 upload-keystore.jks`
+3. Repo sahibi Settings → Secrets and variables → Actions → **New repository secret** ile üçünü ekler:
+
+   | Secret | Değer |
+   | --- | --- |
+   | `ANDROID_KEYSTORE_BASE64` | 2. adımdaki metin |
+   | `ANDROID_KEYSTORE_PASSWORD` | 1. adımda girilen şifre |
+   | `ANDROID_KEY_ALIAS` | `upload` |
+4. `upload-keystore.jks` dosyasını ve şifreyi güvenli bir yerde sakla (ör. şifre
+   yöneticisi). Kaybolursa mevcut kullanıcılar güncelleme alamaz.
 
 ## Klasör yapısı
 
