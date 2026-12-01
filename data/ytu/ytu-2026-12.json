@@ -1,0 +1,22 @@
+[
+ {
+  "title": "01.12.2026",
+  "date": "01-12-2026",
+  "date2": "1 Aralık 2026 Salı",
+  "type": "",
+  "lunch_menu": "<p>SEBZE ÇORBA(100kcal)</p><p>ETLİ NOHUT YEMEĞİ(295kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>HAVUÇ TARATOR/K.TURŞU(95kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>SEBZE ÇORBA(100kcal)</p><p>V.BEZELYE YEMEĞİ/K.KIZARTMA(190kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>HAVUÇ TARATOR/MEYVE(95kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>KÖY ÇORBA(115kcal)</p><p>EKŞİLİ KÖFTE(335kcal)</p><p>BULGUR PİLAV(310kcal)</p><p>KEK(190kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>KÖY ÇORBA(150kcal)</p><p>V.BARBUNYA YEMEĞİ(260kcal)</p><p>BULGUR PİLAV(310kcal)</p><p>KEK/MEVSİM SALATA</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ },
+ {
+  "title": "02.12.2026",
+  "date": "02-12-2026",
+  "date2": "2 Aralık 2026 Çarşamba",
+  "type": "",
+  "lunch_menu": "<p>EZOGELİN ÇORBA(195kcal)</p><p>TAVUK BAGET(el.dil.pat)(540kcal)</p><p>SPAGETTİ(soslu)(270kcal)</p><p>PANCARLI MEVSİM SALATA(95kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>EZOGELİN ÇORBA(150kcal)</p><p>V.TAZE FASULYE(135kcal)</p><p>SPAGETTİ(SOSLU)(270kcal)</p><p>PANCARLI BAKLİYAT SALAT.(205kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>MANTAR ÇORBA(105kcal)</p><p>ETLİ MEVSİM TÜRLÜ(205kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>UN HELVASI(325kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>AKŞAM</p><p>MANTAR ÇORBA(105kcal)</p><p>V.NOHUT YEMEĞİ(235kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>UN HELVASI/MEYVE(325kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ }
+]
