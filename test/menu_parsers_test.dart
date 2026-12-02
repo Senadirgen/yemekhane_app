@@ -74,6 +74,28 @@ void main() {
       expect(item.category, FoodCategory.mainDish);
     });
 
+    test('KYK akşam menüsündeki seçenekli satırlar', () {
+      expect(
+        FoodNormalizer.parse('Nohut Yemeği / Mücver Kızartması + Yoğurt')!
+            .category,
+        FoodCategory.mainDish,
+      );
+      expect(
+        FoodNormalizer.parse(
+          'Patates Kızartması / Garnitürlü Makarna Salatası',
+        )!.category,
+        FoodCategory.sideDish,
+      );
+      expect(
+        FoodNormalizer.parse('Halka / Tulumba Tatlısı')!.category,
+        FoodCategory.dessertOrDrink,
+      );
+      expect(
+        FoodNormalizer.parse('Fırında Palamut + Limon')!.isVegetarian,
+        isFalse,
+      );
+    });
+
     test('birimleri küçük harf bırakır', () {
       expect(FoodNormalizer.parse('500 ML SU')!.name, '500 ml Su');
     });
@@ -148,6 +170,9 @@ tarih,ogun,yemek,kcal
       final file = File('data/kyk/kyk-2026-12.csv').readAsStringSync();
       final menus = KykCsvParser.parse(file);
       expect(menus.length, 31);
+      expect(menus.values.every((m) => m.breakfast != null), isTrue);
+      expect(menus.values.every((m) => m.dinner != null), isTrue);
+      expect(menus.values.any((m) => m.isSample), isFalse);
     });
   });
 }

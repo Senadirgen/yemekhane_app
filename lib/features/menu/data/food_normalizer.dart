@@ -55,6 +55,12 @@ class FoodNormalizer {
     'rosto',
     'çöp şiş',
     'karışık pizza',
+    'palamut',
+    'levrek',
+    'alabalık',
+    'çipura',
+    'sardalya',
+    'arabaşı',
     'hünkar',
     'düğün çorba',
     'işkembe',
@@ -89,6 +95,23 @@ class FoodNormalizer {
   ];
 
   static const _eggWords = ['yumurta', 'omlet', 'menemen'];
+
+  /// Yan malzeme kelimesi ("+ Yoğurt", "Patates") içerse de ana yemek olanlar.
+  static const _mainDishWords = [
+    'yemeğ',
+    'graten',
+    'musakka',
+    ' türlü',
+    'dolma',
+    'sarma',
+    'karnıyarık',
+    'ratatuy',
+    'şakşuka',
+    'mücver',
+    'kumpir',
+    'enginar',
+    'şölen',
+  ];
 
   static const _dessertOrDrinkWords = [
     'ayran',
@@ -125,6 +148,12 @@ class FoodNormalizer {
     'bal ',
     'çikolata',
     'pankek',
+    'supangle',
+    'halka',
+    'magnolya',
+    'pembe sultan',
+    'browni',
+    'pasta',
     'şalgam',
     'tavuk göğsü',
   ];
@@ -152,6 +181,9 @@ class FoodNormalizer {
     'salatalık',
     'büfe',
     'kısır',
+    'haydari',
+    'ezme',
+    'pişi',
     'poğaça',
     'simit',
     'açma',
@@ -213,6 +245,7 @@ class FoodNormalizer {
     }
     // Yumurtalı yemekler yanında söğüş olsa da ana yemektir.
     if (_containsAny(lower, _eggWords)) return FoodCategory.mainDish;
+    if (_containsAny(lower, _mainDishWords)) return FoodCategory.mainDish;
     if (_containsAny(lower, _sideWords) && !hasMeat) {
       return FoodCategory.sideDish;
     }
