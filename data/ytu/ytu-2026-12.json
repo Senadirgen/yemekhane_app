@@ -18,5 +18,25 @@
   "lunch2_menu": "<p>EZOGELİN ÇORBA(150kcal)</p><p>V.TAZE FASULYE(135kcal)</p><p>SPAGETTİ(SOSLU)(270kcal)</p><p>PANCARLI BAKLİYAT SALAT.(205kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
   "dinner_menu": "<p>MANTAR ÇORBA(105kcal)</p><p>ETLİ MEVSİM TÜRLÜ(205kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>UN HELVASI(325kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
   "dinner2_menu": "<p>AKŞAM</p><p>MANTAR ÇORBA(105kcal)</p><p>V.NOHUT YEMEĞİ(235kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>UN HELVASI/MEYVE(325kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ },
+ {
+  "title": "03.12.2026",
+  "date": "03-12-2026",
+  "date2": "3 Aralık 2026 Perşembe",
+  "type": "",
+  "lunch_menu": "<p>YAYLA ÇORBA(135kcal)</p><p>SEBZELİ KAĞIT KEBABI(295kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>CACIK/MEYVE(55kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>BROKOLİ ÇORBA(110kcal)</p><p>V.YEŞİL MERCİMEK KÖF.(PÜRE)(250kcal)</p><p>PİRİNÇ PİLAV(350kcal)</p><p>CACIK/MEYVE(55kcal)</p><p>AYRAN:/MEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>TARHANA ÇORBA(105kcal)</p><p>TAVUK PİRZOLA(P.PÜRE)(430kcal)</p><p>ERİŞTE(SEBZELİ)(145kcal)</p><p>ÇİĞ KÖFTE(255kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>TARHANA ÇORBA(105kcal)</p><p>V.BÖRÜLCE YEMEĞİ(250kcal)</p><p>ERİŞTE(SEBZELİ)(145kcal)</p><p>ÇİĞ KÖFTE(255kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
+ },
+ {
+  "title": "04.12.2026",
+  "date": "04-12-2026",
+  "date2": "4 Aralık 2026 Cuma",
+  "type": "",
+  "lunch_menu": "<p>ŞAFAK ÇORBA(115kcal)</p><p>BARBEKÜ SOSLU TAVUK(KÜP PAT)</p><p>MAKARNA(265kcal)</p><p>SÜTLAÇ(180kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p><p>SALATA SANDVİÇ BÜFESİ(370kcal)</p>",
+  "lunch2_menu": "<p>ŞAFAK ÇORBA(120kcal)</p><p>V.PIRASA YEMEĞİ(NOHUTLU)(245kcal)</p><p>MAKARNA(SOSLU)(270kcal)</p><p>SÜTLAÇ/MUZ TATLISI(180kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner_menu": "<p>DÜĞÜN ÇORBA(90kcal)</p><p>ET SOTE(KÜP PAT)(310kcal)</p><p>BULGUR PİLAV(MEYANE)(310kcal)</p><p>PORT.İRMİK HELVASI(365kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>",
+  "dinner2_menu": "<p>SEBZE ÇORBA(100kcal)</p><p>V.SEBZE KÖFTE(PİYAZ)</p><p>BULGUR PİLAV(310kcal)</p><p>İRMİK HELVASI/MEYVE(365kcal)</p><p>AYRAN/MEYVE SUYU(70kcal)</p>"
  }
 ]
