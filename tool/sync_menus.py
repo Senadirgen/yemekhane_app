@@ -37,7 +37,7 @@ from datetime import date, datetime, timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "data"
 ISTANBUL = timezone(timedelta(hours=3))
-USER_AGENT = "KampusSofra-sync/1.0 (+https://github.com/Senadirgen/yemekhane_app)"
+USER_AGENT = "KampusSofra-sync/1.0 (+https://github.com/talha24052050/yemekhane_app)"
 # Gün gün istek atan kaynaklarda sunucuyu yormamak için istekler arası bekleme.
 POLITE_DELAY = 0.25
 

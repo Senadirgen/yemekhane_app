@@ -13,8 +13,8 @@ değiştirilir). Şu an desteklenenler: **YTÜ, Boğaziçi, Galatasaray, İstanb
 
 ## Kullan
 
-- **Web:** https://senadirgen.github.io/yemekhane_app/
-- **Android:** [Releases](https://github.com/Senadirgen/yemekhane_app/releases/latest) sayfasından son `.apk` dosyasını indirip kur. Telefon "bilinmeyen kaynak" uyarısı verirse kurulum için izin ver. Yeni sürümler eskisinin üzerine kurulur.
+- **Web:** https://talha24052050.github.io/yemekhane_app/
+- **Android:** [Releases](https://github.com/talha24052050/yemekhane_app/releases/latest) sayfasından son `.apk` dosyasını indirip kur. Telefon "bilinmeyen kaynak" uyarısı verirse kurulum için izin ver. Yeni sürümler eskisinin üzerine kurulur.
 
 ## Veri nereden geliyor?
 
@@ -85,7 +85,7 @@ flutter test                         # testler
 
 **İlk kurulumda bir kez:**
 - Settings → Actions → General → Workflow permissions → **Read and write permissions** (sync işi commit atabilsin diye).
-- Settings → Pages → Source → **GitHub Actions**. Site adresi: `https://senadirgen.github.io/yemekhane_app/`
+- Settings → Pages → Source → **GitHub Actions**. Site adresi: `https://talha24052050.github.io/yemekhane_app/`
 
 ## Yeni Android sürümü çıkarmak
 
