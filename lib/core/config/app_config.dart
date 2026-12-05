@@ -11,7 +11,7 @@ class AppConfig {
   static const dataBaseUrl = String.fromEnvironment(
     'DATA_BASE_URL',
     defaultValue:
-        'https://raw.githubusercontent.com/Senadirgen/yemekhane_app/main/data',
+        'https://raw.githubusercontent.com/talha24052050/yemekhane_app/main/data',
   );
 
   /// `flutter run --dart-define=MOCK=true` ile internetsiz sahte veri.
