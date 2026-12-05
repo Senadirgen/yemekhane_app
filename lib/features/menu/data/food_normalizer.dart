@@ -22,6 +22,21 @@ class FoodNormalizer {
   static const _meatWords = [
     ' et ',
     ' etli',
+    // Diğer üniversitelerin menülerinden (İTÜ, Boğaziçi, GSÜ, İÜ):
+    ' kıy.', // "Kıy. Taze Fasulye" = kıymalı
+    ' dana',
+    'adana',
+    'ankara tava',
+    'iskender',
+    'cordon',
+    'karışık ızgara',
+    'strogonof',
+    'stroganof',
+    'bolonez',
+    'bolenez', // GSÜ yazımı
+    'bolognese',
+    'cantık',
+    'mezgit',
     'tavuk',
     'piliç',
     'köfte',
@@ -64,7 +79,7 @@ class FoodNormalizer {
     'hünkar',
     'düğün çorba',
     'işkembe',
-    'paça',
+    ' paça ', // "paçanga" etli değil
     'kelle',
   ];
 
@@ -116,7 +131,8 @@ class FoodNormalizer {
   static const _dessertOrDrinkWords = [
     'ayran',
     'meyve',
-    'su ',
+    ' su ',
+    ' suyu ',
     'çay',
     'tatlı',
     'helva',
